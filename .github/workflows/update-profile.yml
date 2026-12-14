@@ -2,7 +2,7 @@ name: Update profile
 
 on:
   schedule:
-      - cron: "0 8 * * *"   # every day, 1:30 PM IST   
+    - cron: "0 8 * * *"   # every day, 1:30 PM IST
   workflow_dispatch:        # lets you run it manually
   push:
     branches: [main]
@@ -17,43 +17,81 @@ jobs:
     steps:
       - uses: actions/checkout@v4
 
-      - name: Refresh repo list
+      - name: Refresh recent pushes
         env:
           GH_TOKEN: ${{ github.token }}
           OWNER: ${{ github.repository_owner }}
         run: |
           python3 - <<'PY'
-          import json, os, re, urllib.request
+          import json, os, re, urllib.error, urllib.request
           from datetime import datetime, timedelta, timezone
 
           owner = os.environ["OWNER"]
-          req = urllib.request.Request(
-              f"https://api.github.com/users/{owner}/repos?type=owner&sort=created&direction=desc&per_page=100",
-              headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}"},
-          )
-          repos = json.load(urllib.request.urlopen(req))
-          repos = [r for r in repos if not r["fork"] and r["name"].lower() != owner.lower()][:6]
+
+          def api(path):
+              req = urllib.request.Request(
+                  "https://api.github.com" + path,
+                  headers={"Authorization": f"Bearer {os.environ['GH_TOKEN']}"},
+              )
+              return json.load(urllib.request.urlopen(req))
+
+          repos = api(f"/users/{owner}/repos?type=owner&sort=pushed&direction=desc&per_page=100")
+          repos = [r for r in repos if not r["fork"] and r["name"].lower() != owner.lower()][:5]
 
           IST = timezone(timedelta(hours=5, minutes=30))
-          def day(s):
-              d = datetime.fromisoformat(s.replace("Z", "+00:00"))
-              return d.astimezone(IST).strftime("%d %b %Y")
+          SKIP = {"node_modules", "__pycache__", "venv", ".venv", "dist", "build", ".git"}
 
-          rows = ["| Repository | About | Language | Added | Last push |",
-                  "| :-- | :-- | :-- | :-- | :-- |"]
-          for r in repos:
-              about = (r["description"] or "-").replace("|", "/")
-              rows.append(f"| [{r['name']}]({r['html_url']}) | {about} | {r['language'] or '-'} "
-                          f"| {day(r['created_at'])} | {day(r['pushed_at'] or r['created_at'])} |")
+          def tree(repo):
+              try:
+                  items = api(f"/repos/{owner}/{repo['name']}/git/trees/{repo['default_branch']}?recursive=1")["tree"]
+              except urllib.error.HTTPError:
+                  return ["(empty)"]
+              root = {}
+              for item in items:
+                  parts = item["path"].split("/")
+                  if len(parts) > 2 or SKIP & set(parts):
+                      continue
+                  node = root
+                  for part in parts[:-1]:
+                      node = node.setdefault(part, {})
+                  if item["type"] == "tree":
+                      node.setdefault(parts[-1], {})
+                  else:
+                      node.setdefault(parts[-1], None)
+              lines = []
+              def walk(node, prefix):
+                  names = sorted(node, key=lambda n: (node[n] is None, n.lower()))
+                  for i, name in enumerate(names):
+                      last = i == len(names) - 1
+                      child = node[name]
+                      lines.append(prefix + ("└── " if last else "├── ") + name + ("/" if child is not None else ""))
+                      if child:
+                          walk(child, prefix + ("    " if last else "│   "))
+              walk(root, "")
+              if len(lines) > 30:
+                  lines = lines[:30] + ["..."]
+              return lines
+
+          blocks = []
+          for n, r in enumerate(repos):
+              pushed = datetime.fromisoformat(r["pushed_at"].replace("Z", "+00:00")).astimezone(IST)
+              blocks.append("\n".join([
+                  "<details open>" if n == 0 else "<details>",
+                  f"<summary><b>{r['name']}</b> · last push {pushed:%d %b %Y, %I:%M %p} IST</summary>",
+                  "", f"[Open repository]({r['html_url']})", "",
+                  "```text", r["name"] + "/", *tree(r), "```", "",
+                  "</details>",
+              ]))
 
           start, end = "<!--REPOS:START-->", "<!--REPOS:END-->"
-          block = start + "\n" + "\n".join(rows) + "\n" + end
+          block = start + "\n" + "\n\n".join(blocks) + "\n" + end
 
           text = open("README.md", encoding="utf-8").read()
+          text = text.replace("## 🆕 Latest Repositories", "## 📂 Recent Pushes")
           if start in text and end in text:
               text = re.sub(f"{start}.*?{end}", lambda m: block, text, flags=re.S)
           else:
-              section = f"## 🆕 Latest Repositories\n\n{block}\n\n---\n\n"
+              section = f"## 📂 Recent Pushes\n\n{block}\n\n---\n\n"
               i = text.find("## 🛠️ Tech Stack")
               text = text[:i] + section + text[i:] if i >= 0 else text + "\n\n" + section
           open("README.md", "w", encoding="utf-8").write(text)
@@ -64,7 +102,7 @@ jobs:
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git add README.md
-          git diff --cached --quiet || (git commit -m "Update latest repositories" && git push)
+          git diff --cached --quiet || (git commit -m "Update recent pushes" && git push)
 
       - name: Generate snake
         uses: Platane/snk/svg-only@v3
