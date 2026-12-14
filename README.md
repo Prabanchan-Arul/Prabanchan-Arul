@@ -88,6 +88,21 @@ Keyword-only ATS screening rejects qualified candidates over literal mismatches.
 
 ---
 
+## 🆕 Latest Repositories
+
+<!--REPOS:START-->
+| Repository | About | Language | Added | Last push |
+| :-- | :-- | :-- | :-- | :-- |
+| [GEN_AI_LEARNING](https://github.com/Prabanchan-Arul/GEN_AI_LEARNING) | - | Jupyter Notebook | 23 Nov 2026 | 11 Dec 2026 |
+| [RAG_APP](https://github.com/Prabanchan-Arul/RAG_APP) | RAG-based AI system that analyzes resume–job alignment using semantic embeddings, vector retrieval, and LLM reasoning to simulate ATS scoring and provide skill gap insights. | Python | 12 Feb 2026 | 12 Feb 2026 |
+| [loan_approval_ml](https://github.com/Prabanchan-Arul/loan_approval_ml) | End-to-end Machine Learning loan approval system with FastAPI, Streamlit, and Docker deployment. | Python | 05 Feb 2026 | 05 Feb 2026 |
+| [AI_AGENT1](https://github.com/Prabanchan-Arul/AI_AGENT1) | this agent is build by using langchain tools and llama open source model for pdf reader and youtube transcripts generation and screenshot taker like activities | Python | 28 Jan 2026 | 29 Jan 2026 |
+| [chatbot_project](https://github.com/Prabanchan-Arul/chatbot_project) | - | Python | 13 Nov 2025 | 18 Dec 2025 |
+| [ML-Learning](https://github.com/Prabanchan-Arul/ML-Learning) | - | Jupyter Notebook | 07 Jul 2025 | 07 Nov 2025 |
+<!--REPOS:END-->
+
+---
+
 ## 🛠️ Tech Stack
 
 **Languages**
