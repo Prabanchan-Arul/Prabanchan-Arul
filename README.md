@@ -82,15 +82,6 @@ flowchart LR
 **AI/ML Intern, BETA Softnet (OPC) Pvt Ltd** <sub>Dec 2025 – Feb 2026</sub><br/>
 Built LLM chatbots with LangChain and LangGraph, served predictions through FastAPI and built a scikit-learn classification model.
 
-**Data Science Intern, Top Tech Developers** <sub>Jul 2025 – Sep 2025</sub><br/>
-Did end-to-end analysis and modeling in Python, with preprocessing and visualization pipelines.
-
-## 📂 Recent Pushes
-
-<!--REPOS:START-->
-_Updates on the next workflow run._
-<!--REPOS:END-->
-
 ## 📈 Activity
 
 <div align="center">
@@ -106,7 +97,7 @@ _Updates on the next workflow run._
 
 ## 🎓 Education, publication and certifications
 
-**B.Tech, Artificial Intelligence & Data Science**, Sriram Engineering College (2022 – 2026), CGPA 9.2/10
+**B.Tech, Artificial Intelligence & Data Science**, Sriram Engineering College (2022 – 2026), CGPA 8.3/10
 
 **Paper:** *Building Bridges: An Intelligent Platform to Connect Alumni and Students in Technical Education*, ICNKAI-2K25
 
