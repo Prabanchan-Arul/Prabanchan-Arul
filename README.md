@@ -88,17 +88,151 @@ Keyword-only ATS screening rejects qualified candidates over literal mismatches.
 
 ---
 
-## 🆕 Latest Repositories
+## 📂 Recent Pushes
 
 <!--REPOS:START-->
-| Repository | About | Language | Added | Last push |
-| :-- | :-- | :-- | :-- | :-- |
-| [GEN_AI_LEARNING](https://github.com/Prabanchan-Arul/GEN_AI_LEARNING) | - | Jupyter Notebook | 23 Nov 2026 | 11 Dec 2026 |
-| [RAG_APP](https://github.com/Prabanchan-Arul/RAG_APP) | RAG-based AI system that analyzes resume–job alignment using semantic embeddings, vector retrieval, and LLM reasoning to simulate ATS scoring and provide skill gap insights. | Python | 12 Feb 2026 | 12 Feb 2026 |
-| [loan_approval_ml](https://github.com/Prabanchan-Arul/loan_approval_ml) | End-to-end Machine Learning loan approval system with FastAPI, Streamlit, and Docker deployment. | Python | 05 Feb 2026 | 05 Feb 2026 |
-| [AI_AGENT1](https://github.com/Prabanchan-Arul/AI_AGENT1) | this agent is build by using langchain tools and llama open source model for pdf reader and youtube transcripts generation and screenshot taker like activities | Python | 28 Jan 2026 | 29 Jan 2026 |
-| [chatbot_project](https://github.com/Prabanchan-Arul/chatbot_project) | - | Python | 13 Nov 2025 | 18 Dec 2025 |
-| [ML-Learning](https://github.com/Prabanchan-Arul/ML-Learning) | - | Jupyter Notebook | 07 Jul 2025 | 07 Nov 2025 |
+<details open>
+<summary><b>GEN_AI_LEARNING</b> · last push 14 Dec 2026, 01:03 PM IST</summary>
+
+[Open repository](https://github.com/Prabanchan-Arul/GEN_AI_LEARNING)
+
+```text
+GEN_AI_LEARNING/
+├── Github/
+│   └── git_and_github_assignment.pdf
+├── Python/
+│   ├── 01.12.2026/
+│   ├── 02.12.2026/
+│   ├── 03.12.2026/
+│   ├── 07.12.2026/
+│   ├── 08.12.2026/
+│   ├── 09.12.2026/
+│   ├── 11.12.2026/
+│   ├── 14.12.2026/
+│   ├── 23.11.2026/
+│   ├── 25.11.2026/
+│   ├── 26.11.2026/
+│   ├── 27.11.2026/
+│   └── collections_assignment/
+└── SQL/
+    ├── 04.11.2026/
+    ├── 05.11.2026/
+    ├── 06.11.2026/
+    ├── 10.11.2026/
+    ├── 11.11.2026/
+    ├── 12.11.2026/
+    ├── 13.11.2026/
+    ├── 16.11.2026/
+    ├── 17.11.2026/
+    ├── 18.11.2026/
+    ├── 19.11.2026/
+    ├── 20.11.2026/
+    └── SQL Mini Project/
+```
+
+</details>
+
+<details>
+<summary><b>RAG_APP</b> · last push 12 Feb 2026, 04:54 PM IST</summary>
+
+[Open repository](https://github.com/Prabanchan-Arul/RAG_APP)
+
+```text
+RAG_APP/
+├── backend/
+│   ├── config.py
+│   ├── embeddings.py
+│   ├── jd_parser.py
+│   ├── main.py
+│   ├── rag_generator.py
+│   ├── requirements.txt
+│   ├── resume_parser.py
+│   ├── similarity.py
+│   └── vector_store.py
+├── frontend/
+│   ├── app.py
+│   └── requirements.txt
+├── .gitignore
+└── README.md
+```
+
+</details>
+
+<details>
+<summary><b>loan_approval_ml</b> · last push 05 Feb 2026, 02:15 PM IST</summary>
+
+[Open repository](https://github.com/Prabanchan-Arul/loan_approval_ml)
+
+```text
+loan_approval_ml/
+├── app/
+│   ├── main.py
+│   ├── model.joblib
+│   ├── predict.py
+│   ├── preprocess.py
+│   └── train.py
+├── frontend/
+│   └── streamlit_app.py
+├── .gitignore
+├── docker-compose.yaml
+├── Dockerfile.api
+├── Dockerfile.streamlit
+├── README.md
+└── requirements.txt
+```
+
+</details>
+
+<details>
+<summary><b>AI_AGENT1</b> · last push 29 Jan 2026, 09:55 AM IST</summary>
+
+[Open repository](https://github.com/Prabanchan-Arul/AI_AGENT1)
+
+```text
+AI_AGENT1/
+├── prompts/
+│   └── extractor_prompt.py
+├── tools/
+│   ├── arxiv_tool.py
+│   ├── dynamic_scrapper.py
+│   ├── file_reader.py
+│   ├── pdf_reader.py
+│   ├── screenshot_tool.py
+│   ├── search_tool.py
+│   ├── static_scrapper.py
+│   ├── wikipedia_tool.py
+│   └── youtube_tool.py
+├── .gitignore
+├── agent.py
+├── llm.py
+├── main.py
+├── README.md
+├── requirements.txt
+└── run.sh
+```
+
+</details>
+
+<details>
+<summary><b>chatbot_project</b> · last push 18 Dec 2025, 11:20 AM IST</summary>
+
+[Open repository](https://github.com/Prabanchan-Arul/chatbot_project)
+
+```text
+chatbot_project/
+├── backend/
+│   ├── main_model/
+│   ├── utils/
+│   ├── __init__.py
+│   ├── chat_history.db
+│   └── main.py
+├── frontend/
+│   └── main_app.py
+├── readme.md
+└── requirements.txt
+```
+
+</details>
 <!--REPOS:END-->
 
 ---
